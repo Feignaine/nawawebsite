@@ -87,14 +87,44 @@
           </nav>
         </section>
 
-        <section class="song-card" aria-label="Kobasolo Lemon">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/q_asMq2PnTU?playsinline=1&rel=0"
-            title="Kobasolo and Harutya - Lemon"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+        <section class="music-player" aria-label="Fuyu no Hanashi by Given">
+          <div class="music-main">
+            <img class="music-cover" src="oreki-chitanda-thumb.jpg" alt="Chitanda Eru" />
+            <div class="music-info">
+              <span class="music-label">CHITANDA'S MUSIC BAR</span>
+              <h2>Fuyu no Hanashi</h2>
+              <p>Given · Mafuyu Sato</p>
+            </div>
+            <button
+              id="music-play"
+              class="play-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="youtube-player"
+              aria-label="Putar Fuyu no Hanashi di YouTube"
+            >
+              <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M8 5.8c0-.8.9-1.3 1.6-.9l9.1 5.2a1 1 0 0 1 0 1.8l-9.1 5.2a1 1 0 0 1-1.6-.9z" />
+              </svg>
+            </button>
+          </div>
+          <div id="youtube-player" class="youtube-player" hidden>
+            <iframe
+              id="music-iframe"
+              title="Given - Fuyu no Hanashi"
+              allow="autoplay; encrypted-media; picture-in-picture; web-share"
+              referrerpolicy="origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <a
+            class="music-fallback"
+            href="https://www.youtube.com/watch?v=bteDlpvTdqE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open on YouTube <span aria-hidden="true">↗</span>
+          </a>
         </section>
       </div>
     </main>

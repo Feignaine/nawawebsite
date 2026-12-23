@@ -105,3 +105,24 @@ async function updateDiscordPresence() {
 
 updateDiscordPresence();
 window.setInterval(updateDiscordPresence, 30_000);
+
+const musicPlayButton = document.querySelector("#music-play");
+const youtubePlayer = document.querySelector("#youtube-player");
+const musicIframe = document.querySelector("#music-iframe");
+
+musicPlayButton.addEventListener("click", () => {
+  const shouldOpen = youtubePlayer.hidden;
+  youtubePlayer.hidden = !shouldOpen;
+  musicPlayButton.setAttribute("aria-expanded", String(shouldOpen));
+  musicPlayButton.setAttribute(
+    "aria-label",
+    shouldOpen ? "Tutup pemutar Fuyu no Hanashi" : "Putar Fuyu no Hanashi di YouTube",
+  );
+
+  if (shouldOpen) {
+    musicIframe.src =
+      "https://www.youtube-nocookie.com/embed/bteDlpvTdqE?autoplay=1&playsinline=1&rel=0&origin=https%3A%2F%2Ffeignaine.github.io";
+  } else {
+    musicIframe.src = "";
+  }
+});
