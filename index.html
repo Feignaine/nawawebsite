@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#b9d6df" />
-    <title>Oreki x Chitanda | Live Wallpaper</title>
+    <meta name="theme-color" content="#71838e" />
+    <meta name="description" content="Nawa's Chitanda profile." />
+    <title>nawa | chitanda's</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="wallpaper" aria-label="Chitanda live wallpaper">
+    <main class="wallpaper">
       <video
         id="wallpaper-video"
         class="wallpaper-video"
@@ -18,9 +19,27 @@
         playsinline
         poster="oreki-chitanda-thumb.jpg"
         preload="auto"
+        aria-hidden="true"
       >
         <source src="oreki-chitanda-preview.webm" type="video/webm" />
       </video>
+      <div class="backdrop" aria-hidden="true"></div>
+
+      <section class="profile-card" aria-label="Profil nawa">
+        <img
+          class="avatar"
+          src="oreki-chitanda-thumb.jpg"
+          alt="Eru Chitanda"
+        />
+        <h1>nawa</h1>
+        <p class="subtitle">chitanda's</p>
+        <p class="location">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Zm0-10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+          </svg>
+          <span>ayam geprek bandit</span>
+        </p>
+      </section>
     </main>
     <script src="script.js"></script>
   </body>
