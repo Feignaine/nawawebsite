@@ -235,10 +235,20 @@ h1 em {
   filter: drop-shadow(0 28px 28px rgba(54, 78, 81, .13));
 }
 
-.character svg {
+.character img {
   display: block;
   width: 100%;
-  overflow: visible;
+  max-height: 94svh;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  filter: drop-shadow(0 30px 25px rgba(54, 78, 81, .16));
+  animation: character-breathe 4.8s ease-in-out infinite;
+}
+
+@keyframes character-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.008); }
 }
 
 .hair-back,
