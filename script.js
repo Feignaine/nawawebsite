@@ -20,6 +20,7 @@ wallpaper.addEventListener("pointerleave", () => {
 
 const discordAvatar = document.querySelector("#discord-avatar");
 const discordUsername = document.querySelector("#discord-username");
+const discordTag = document.querySelector("#discord-tag");
 const discordActivity = document.querySelector("#discord-activity");
 const discordStatusDot = document.querySelector("#discord-status-dot");
 const activityArt = document.querySelector("#activity-art");
@@ -33,6 +34,8 @@ function setDiscordStatus(status) {
 function renderDiscordPresence(data) {
   const user = data.discord_user;
   discordUsername.textContent = user.global_name || user.username || "Discord user";
+  discordTag.textContent = user.primary_guild?.tag || "";
+  discordTag.hidden = !user.primary_guild?.tag;
   setDiscordStatus(data.discord_status || "offline");
   lanyardJoin.hidden = true;
 
@@ -58,7 +61,16 @@ function renderDiscordPresence(data) {
       .filter(Boolean)
       .join(" · ");
     discordActivity.textContent = `${verb} ${description}`;
-    activityArt.hidden = true;
+    const externalArt = activity.assets?.large_image?.match(
+      /^mp:external\/[^/]+\/https\/(.+)$/,
+    );
+    if (externalArt) {
+      activityArt.src = `https://${externalArt[1]}`;
+      activityArt.alt = activity.assets.large_text || `${activity.name} artwork`;
+      activityArt.hidden = false;
+    } else {
+      activityArt.hidden = true;
+    }
   } else {
     discordActivity.textContent =
       data.discord_status === "offline" ? "Currently offline" : "No activity right now";
