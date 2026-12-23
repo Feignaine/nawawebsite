@@ -11,9 +11,9 @@ wallpaper.addEventListener("pointermove", (event) => {
   const x = event.clientX / window.innerWidth - 0.5;
   const y = event.clientY / window.innerHeight - 0.5;
   video.style.transform =
-    `scale(1.12) translate(${x * -8}px, ${y * -6}px)`;
+    `translate(calc(-50% + ${x * -8}px), calc(-50% + ${y * -6}px))`;
 });
 
 wallpaper.addEventListener("pointerleave", () => {
-  video.style.transform = "scale(1.12)";
+  video.style.transform = "translate(-50%, -50%)";
 });

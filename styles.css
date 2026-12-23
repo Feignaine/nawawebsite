@@ -8,81 +8,44 @@ body {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #b9d6df;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(196, 221, 216, .72), transparent 55%),
+    linear-gradient(145deg, #e9eee7, #c9d9d4);
 }
 
 .wallpaper {
   position: relative;
+  display: grid;
+  place-items: center;
   width: 100%;
   height: 100svh;
   overflow: hidden;
-  background: #b9d6df;
-  perspective: 1400px;
-  isolation: isolate;
 }
 
 .wallpaper-video {
   position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 50%;
+  left: 50%;
+  width: min(92vw, 78svh);
+  height: min(112.2vw, 95svh);
+  aspect-ratio: 0.82;
   object-fit: cover;
-  object-position: 82% center;
-  transform: scale(1.12);
-  transform-origin: center;
+  object-position: 84% center;
+  transform: translate(-50%, -50%);
   will-change: transform;
   filter: saturate(1.03) contrast(1.01);
+  box-shadow: 0 24px 80px rgba(48, 69, 65, .18);
 }
 
-.light {
-  position: absolute;
-  z-index: 3;
-  width: 38vw;
-  height: 38vw;
-  border-radius: 50%;
-  pointer-events: none;
-  mix-blend-mode: screen;
-  opacity: .16;
-  background: radial-gradient(circle, rgba(255, 255, 255, .9), transparent 68%);
-  filter: blur(18px);
-  animation: drift 14s ease-in-out infinite alternate;
-}
-
-.light-one {
-  top: -18vw;
-  left: 12vw;
-}
-
-.light-two {
-  right: -20vw;
-  bottom: -22vw;
-  animation-delay: -7s;
-}
-
-.vignette {
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  pointer-events: none;
-  box-shadow:
-    inset 0 0 100px rgba(22, 47, 58, .08),
-    inset 0 -100px 130px rgba(20, 42, 50, .08);
-}
-
-@keyframes drift {
-  0% { transform: translate3d(-2%, -1%, 0) scale(.9); }
-  100% { transform: translate3d(8%, 10%, 0) scale(1.15); }
-}
-
-@media (max-aspect-ratio: 9 / 10) {
+@media (max-width: 600px) {
   .wallpaper-video {
-    object-position: 82% center;
+    width: min(92vw, 50svh);
+    height: min(112.2vw, 61svh);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .light {
-    animation: none;
+  .wallpaper-video {
+    will-change: auto;
   }
 }
