@@ -505,3 +505,76 @@ footer {
     animation-iteration-count: 1 !important;
   }
 }
+
+header,
+.copy,
+.quote-card,
+footer {
+  display: none !important;
+}
+
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 72%, rgba(190, 207, 203, .58), transparent 25%),
+    linear-gradient(135deg, #f7f8f4 0%, #edf2ef 48%, #dfe7e7 100%);
+}
+
+main {
+  display: block;
+  width: 100%;
+  min-height: 100svh;
+  margin: 0;
+}
+
+.character-stage {
+  width: 100%;
+  height: 100svh;
+  min-height: 0;
+  margin: 0;
+}
+
+.character-stage::before {
+  right: 50%;
+  bottom: 2%;
+  width: min(720px, 90vw);
+  height: 74%;
+  transform: translateX(50%);
+}
+
+.character {
+  right: 50%;
+  bottom: -4vh;
+  width: min(690px, 92vw);
+  max-height: 98svh;
+  transform: translateX(50%);
+  transform-origin: 50% 75%;
+}
+
+.orbit-one {
+  right: 50%;
+  bottom: 8%;
+  width: min(760px, 96vw);
+  height: 72%;
+  transform: translateX(50%) rotate(-24deg);
+}
+
+.orbit-two {
+  right: 50%;
+  bottom: 5%;
+  width: min(620px, 78vw);
+  height: 82%;
+  transform: translateX(50%) rotate(32deg);
+}
+
+@media (max-width: 600px) {
+  .character {
+    bottom: -1vh;
+    width: min(560px, 112vw);
+  }
+
+  .petals i:nth-child(n+6) {
+    display: none;
+  }
+}
