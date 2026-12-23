@@ -1,20 +1,19 @@
-const character = document.querySelector("#character");
-const stage = document.querySelector(".character-stage");
+const wallpaper = document.querySelector(".wallpaper");
+const video = document.querySelector("#wallpaper-video");
 
-function moveCharacter(event) {
+video.addEventListener("canplay", () => {
+  video.play().catch(() => {});
+});
+
+wallpaper.addEventListener("pointermove", (event) => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const rect = stage.getBoundingClientRect();
-  const x = (event.clientX - rect.left) / rect.width - 0.5;
-  const y = (event.clientY - rect.top) / rect.height - 0.5;
-  const mobileOffset = window.innerWidth <= 600 ? "translateX(50%) " : "";
+  const x = event.clientX / window.innerWidth - 0.5;
+  const y = event.clientY / window.innerHeight - 0.5;
+  video.style.transform =
+    `scale(1.025) translate(${x * -8}px, ${y * -6}px)`;
+});
 
-  character.style.transform =
-    `${mobileOffset}rotateY(${x * 8}deg) rotateX(${y * -5}deg)`;
-}
-
-stage.addEventListener("pointermove", moveCharacter);
-stage.addEventListener("pointerleave", () => {
-  character.style.transform =
-    window.innerWidth <= 600 ? "translateX(50%)" : "";
+wallpaper.addEventListener("pointerleave", () => {
+  video.style.transform = "scale(1.025)";
 });

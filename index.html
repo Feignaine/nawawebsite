@@ -1,61 +1,30 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#bfcad9" />
-    <meta name="description" content="Eru Chitanda bergerak interaktif." />
-    <title>Eru Chitanda</title>
+    <meta name="theme-color" content="#b9d6df" />
+    <title>Oreki x Chitanda | Live Wallpaper</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="grain"></div>
-    <header>
-      <a class="brand" href="#" aria-label="Beranda">ERU<span>.</span></a>
-      <button class="sound-toggle" type="button" aria-label="Aktifkan suara">
-        <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
-        <span class="sound-label">Ambient off</span>
-      </button>
-    </header>
-
-    <main>
-      <section class="copy" aria-label="Pengantar">
-        <p class="eyebrow"><span></span> Kamiyama 1st High</p>
-        <h1>
-          I’m curious
-          <em>about you.</em>
-        </h1>
-        <p class="intro">
-          Rasa penasaran bisa membawa kita ke tempat yang tak pernah kita bayangkan.
-        </p>
-        <button class="curiosity-button" type="button">
-          <span>Ask Eru</span>
-          <b aria-hidden="true">↗</b>
-        </button>
-      </section>
-
-      <section class="character-stage" aria-label="Eru Chitanda">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="petals" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-        <div class="character" id="character">
-          <img src="eru-chitanda-clean.jpg" alt="Eru Chitanda" draggable="false" />
-        </div>
-
-        <div class="quote-card">
-          <span>“</span>
-          <p id="quote">I’m interested!<br/>Tell me more.</p>
-        </div>
-      </section>
+    <main class="wallpaper" aria-label="Oreki x Chitanda live wallpaper">
+      <video
+        id="wallpaper-video"
+        class="wallpaper-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="oreki-chitanda-thumb.jpg"
+        preload="auto"
+      >
+        <source src="oreki-chitanda-preview.webm" type="video/webm" />
+      </video>
+      <div class="light light-one"></div>
+      <div class="light light-two"></div>
+      <div class="vignette"></div>
     </main>
-
-    <footer>
-      <p>© 2026 NAWAAA</p>
-      <p>Fan-made visual experience</p>
-    </footer>
-
     <script src="script.js"></script>
   </body>
 </html>
