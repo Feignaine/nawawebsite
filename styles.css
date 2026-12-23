@@ -392,6 +392,10 @@ h1 {
   text-align: center;
 }
 
+.player-status:empty {
+  display: none;
+}
+
 .youtube-player {
   padding: 0 11px 9px;
 }
