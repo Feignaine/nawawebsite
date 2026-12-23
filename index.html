@@ -3,17 +3,161 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Website resmi nawaaa.web.id" />
-    <title>nawaaa.web.id</title>
+    <meta name="theme-color" content="#bfcad9" />
+    <meta name="description" content="Sebuah pengalaman interaktif bertema Eru Chitanda." />
+    <title>Eru Chitanda | Little Curiosity</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main class="card">
-      <div class="badge">nawaaa.web.id</div>
-      <h1>Halo, dunia.</h1>
-      <p>Website ini sudah siap dipublikasikan dan bisa dikembangkan sesuai kebutuhanmu.</p>
-      <a class="button" href="mailto:halo@nawaaa.web.id">Hubungi saya</a>
+    <div class="grain"></div>
+    <header>
+      <a class="brand" href="#" aria-label="Beranda">ERU<span>.</span></a>
+      <button class="sound-toggle" type="button" aria-label="Aktifkan suara">
+        <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-label">Ambient off</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="copy" aria-label="Pengantar">
+        <p class="eyebrow"><span></span> Kamiyama 1st High</p>
+        <h1>
+          I’m curious
+          <em>about you.</em>
+        </h1>
+        <p class="intro">
+          Rasa penasaran bisa membawa kita ke tempat yang tak pernah kita bayangkan.
+        </p>
+        <button class="curiosity-button" type="button">
+          <span>Ask Eru</span>
+          <b aria-hidden="true">↗</b>
+        </button>
+      </section>
+
+      <section class="character-stage" aria-label="Eru Chitanda">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="petals" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="character" id="character">
+          <svg viewBox="0 0 520 820" role="img" aria-label="Ilustrasi bergaya anime Eru Chitanda">
+            <defs>
+              <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#24202d"/>
+                <stop offset=".58" stop-color="#17151f"/>
+                <stop offset="1" stop-color="#090912"/>
+              </linearGradient>
+              <linearGradient id="skin" x1=".2" y1="0" x2=".8" y2="1">
+                <stop offset="0" stop-color="#fffaf1"/>
+                <stop offset=".7" stop-color="#f2d7c9"/>
+                <stop offset="1" stop-color="#e6bca9"/>
+              </linearGradient>
+              <linearGradient id="uniform" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fffdf5"/>
+                <stop offset=".65" stop-color="#ebe8dc"/>
+                <stop offset="1" stop-color="#cbd0c9"/>
+              </linearGradient>
+              <linearGradient id="eye" x1=".5" y1="0" x2=".5" y2="1">
+                <stop offset="0" stop-color="#9bc7c9"/>
+                <stop offset=".55" stop-color="#4770a0"/>
+                <stop offset="1" stop-color="#2d3f6d"/>
+              </linearGradient>
+              <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#506078" flood-opacity=".18"/>
+              </filter>
+            </defs>
+
+            <ellipse cx="260" cy="785" rx="190" ry="22" fill="#667e86" opacity=".14"/>
+
+            <g class="hair-back">
+              <path d="M148 279C98 329 88 469 91 565c2 87-12 150-40 204 46 10 88 2 121-24l-13-301z" fill="url(#hair)"/>
+              <path d="M372 279c50 50 60 190 57 286-2 87 12 150 40 204-46 10-88 2-121-24l13-301z" fill="url(#hair)"/>
+            </g>
+
+            <g filter="url(#softShadow)" class="body">
+              <path d="M183 535c12 106-7 206-42 276h238c-35-70-54-170-42-276z" fill="url(#uniform)"/>
+              <path d="M183 535c25 24 129 24 154 0l-22 276H205z" fill="#f7f5eb"/>
+              <path d="M183 535c-41 35-79 75-102 119l79 49 52-153z" fill="#f1efe5"/>
+              <path d="M337 535c41 35 79 75 102 119l-79 49-52-153z" fill="#f1efe5"/>
+              <path d="M151 575c-14 9-27 18-38 28l29 52 47-37z" fill="#9aa9a7"/>
+              <path d="M369 575c14 9 27 18 38 28l-29 52-47-37z" fill="#9aa9a7"/>
+              <path d="M209 534l51 55 51-55-26-20h-50z" fill="#5b6d79"/>
+              <path d="M222 514l38 75-29 34-36-91z" fill="#dce4df"/>
+              <path d="M298 514l-38 75 29 34 36-91z" fill="#dce4df"/>
+              <path d="M260 589l-31 222h62z" fill="#727f91"/>
+              <path d="M260 589l-31 222h62z" fill="#9faab5" opacity=".35"/>
+              <path d="M246 516h28l-14 73z" fill="#8e7e73"/>
+            </g>
+
+            <g class="neck">
+              <path d="M216 488c4 42 2 61-13 78 29 25 85 25 114 0-15-17-17-36-13-78z" fill="url(#skin)"/>
+              <path d="M216 488c24 32 66 32 88 0v51c-25 18-63 18-88 0z" fill="#dfbda9" opacity=".55"/>
+            </g>
+
+            <g class="face">
+              <ellipse cx="260" cy="332" rx="128" ry="158" fill="url(#skin)"/>
+              <path d="M132 327c-25-18-31-75-9-112 21-36 75-58 137-58 62 0 116 22 137 58 22 37 16 94-9 112-2-68-21-101-57-120-45 26-98 26-143 0-36 19-54 52-56 120z" fill="url(#hair)"/>
+              <path d="M185 151c-41 31-55 83-53 176l22-6c-1-75 15-120 54-151z" fill="#17151f"/>
+              <path d="M335 151c41 31 55 83 53 176l-22-6c1-75-15-120-54-151z" fill="#17151f"/>
+              <path d="M159 300c13-103 70-168 101-181-64 7-111 50-126 101-8 27-7 52-7 80z" fill="#2a2633"/>
+              <path d="M361 300c-13-103-70-168-101-181 64 7 111 50 126 101 8 27 7 52 7 80z" fill="#2a2633"/>
+              <path d="M179 183c18-35 46-58 81-64-45 8-83 43-99 83z" fill="#3a3544" opacity=".75"/>
+
+              <g class="eyes">
+                <g class="eye eye-left">
+                  <ellipse cx="208" cy="335" rx="43" ry="51" fill="#fff"/>
+                  <ellipse cx="211" cy="340" rx="28" ry="37" fill="url(#eye)"/>
+                  <ellipse cx="211" cy="340" rx="13" ry="20" fill="#1c2642"/>
+                  <circle cx="200" cy="326" r="7" fill="#fff"/>
+                  <circle cx="219" cy="350" r="3" fill="#dff7ed"/>
+                </g>
+                <g class="eye eye-right">
+                  <ellipse cx="312" cy="335" rx="43" ry="51" fill="#fff"/>
+                  <ellipse cx="309" cy="340" rx="28" ry="37" fill="url(#eye)"/>
+                  <ellipse cx="309" cy="340" rx="13" ry="20" fill="#1c2642"/>
+                  <circle cx="298" cy="326" r="7" fill="#fff"/>
+                  <circle cx="317" cy="350" r="3" fill="#dff7ed"/>
+                </g>
+              </g>
+
+              <path d="M171 290c21-14 48-15 69-2" fill="none" stroke="#8a5f58" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+              <path d="M280 288c21-13 48-12 69 2" fill="none" stroke="#8a5f58" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+              <path d="M255 351c-4 29-10 45-18 56 10 8 29 8 39-1" fill="none" stroke="#d7a892" stroke-width="4" stroke-linecap="round"/>
+              <path d="M230 425c19 15 41 15 60 0" fill="#d77d83" stroke="#bf7477" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="176" cy="395" rx="29" ry="13" fill="#e59b99" opacity=".22"/>
+              <ellipse cx="344" cy="395" rx="29" ry="13" fill="#e59b99" opacity=".22"/>
+
+              <g class="hair-front">
+                <path d="M176 187c-32 35-45 86-44 138 28-28 42-73 48-124z" fill="#282331"/>
+                <path d="M344 187c32 35 45 86 44 138-28-28-42-73-48-124z" fill="#282331"/>
+                <path d="M188 169c-29 53-31 100-29 128 18-17 31-49 39-91z" fill="#3a3544"/>
+                <path d="M332 169c29 53 31 100 29 128-18-17-31-49-39-91z" fill="#3a3544"/>
+              </g>
+
+              <g class="ribbon">
+                <path d="M260 141c-25-30-62-42-92-24 17 25 45 39 79 38z" fill="#d8c1ba"/>
+                <path d="M260 141c25-30 62-42 92-24-17 25-45 39-79 38z" fill="#d8c1ba"/>
+                <circle cx="260" cy="150" r="19" fill="#c6aaa1"/>
+                <path d="M250 155c-16 26-23 51-17 80 15-22 25-47 27-75z" fill="#bda59e"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="quote-card">
+          <span>“</span>
+          <p id="quote">I’m interested!<br/>Tell me more.</p>
+        </div>
+      </section>
     </main>
+
+    <footer>
+      <p>© 2026 NAWAAA</p>
+      <p>Fan-made visual experience</p>
+    </footer>
+
     <script src="script.js"></script>
   </body>
 </html>
