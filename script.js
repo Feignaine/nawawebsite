@@ -17,3 +17,15 @@ wallpaper.addEventListener("pointermove", (event) => {
 wallpaper.addEventListener("pointerleave", () => {
   video.style.transform = "translate(-50%, -50%) scale(1.12)";
 });
+
+const discordButton = document.querySelector("#discord-copy");
+const copyStatus = document.querySelector("#copy-status");
+
+discordButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("nawaeru.");
+    copyStatus.textContent = "Discord username copied";
+  } catch {
+    copyStatus.textContent = "Discord username: nawaeru.";
+  }
+});

@@ -25,21 +25,48 @@
       </video>
       <div class="backdrop" aria-hidden="true"></div>
 
-      <section class="profile-card" aria-label="Profil nawa">
-        <img
-          class="avatar"
-          src="oreki-chitanda-thumb.jpg"
-          alt="Eru Chitanda"
-        />
-        <h1>nawa</h1>
-        <p class="subtitle">chitanda's</p>
-        <p class="location">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Zm0-10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
-          </svg>
-          <span>ayam geprek bandit</span>
-        </p>
-      </section>
+      <div class="profile-stack">
+        <section class="profile-card" aria-label="Profil nawa">
+          <img
+            class="avatar"
+            src="oreki-chitanda-thumb.jpg"
+            alt="Eru Chitanda"
+          />
+          <h1>nawa</h1>
+          <p class="subtitle">chitanda's</p>
+          <p class="location">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Zm0-10.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+            </svg>
+            <span>ayam geprek bandit</span>
+          </p>
+
+          <nav class="socials" aria-label="Sosial media">
+            <button id="discord-copy" class="social-link" type="button">
+              Discord <span>nawaeru.</span>
+            </button>
+            <a
+              class="social-link"
+              href="https://instagram.com/nawaeru"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram <span>@nawaeru</span>
+            </a>
+          </nav>
+          <p id="copy-status" class="copy-status" aria-live="polite"></p>
+        </section>
+
+        <section class="song-card" aria-label="Kobasolo Lemon">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/q_asMq2PnTU?playsinline=1&rel=0"
+            title="Kobasolo and Harutya - Lemon"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        </section>
+      </div>
     </main>
     <script src="script.js"></script>
   </body>
