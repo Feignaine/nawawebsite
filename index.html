@@ -89,7 +89,11 @@
 
         <section class="music-player" aria-label="Fuyu no Hanashi by Given">
           <div class="music-main">
-            <img class="music-cover" src="oreki-chitanda-thumb.jpg" alt="Chitanda Eru" />
+            <div class="music-cover" aria-hidden="true">
+              <video autoplay muted loop playsinline poster="oreki-chitanda-thumb.jpg">
+                <source src="oreki-chitanda-preview.webm" type="video/webm" />
+              </video>
+            </div>
             <div class="music-info">
               <span class="music-label">CHITANDA'S MUSIC BAR</span>
               <h2>Fuyu no Hanashi</h2>
@@ -108,14 +112,16 @@
               </svg>
             </button>
           </div>
+          <div class="music-controls">
+            <span id="current-time" class="time">0:00</span>
+            <input id="track-progress" type="range" min="0" max="1000" value="0" aria-label="Posisi lagu" disabled />
+            <span id="total-time" class="time">--:--</span>
+            <button class="skip-button" type="button" aria-label="Sebelumnya" disabled>‹</button>
+            <button class="skip-button" type="button" aria-label="Berikutnya" disabled>›</button>
+          </div>
+          <p id="player-status" class="player-status" aria-live="polite">Tekan play untuk mendengarkan</p>
           <div id="youtube-player" class="youtube-player" hidden>
-            <iframe
-              id="music-iframe"
-              title="Given - Fuyu no Hanashi"
-              allow="autoplay; encrypted-media; picture-in-picture; web-share"
-              referrerpolicy="origin"
-              allowfullscreen
-            ></iframe>
+            <div id="youtube-frame" title="Pemutar YouTube Fuyu no Hanashi"></div>
           </div>
           <a
             class="music-fallback"

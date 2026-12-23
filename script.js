@@ -108,21 +108,117 @@ window.setInterval(updateDiscordPresence, 30_000);
 
 const musicPlayButton = document.querySelector("#music-play");
 const youtubePlayer = document.querySelector("#youtube-player");
-const musicIframe = document.querySelector("#music-iframe");
+const playIcon = document.querySelector("#play-icon");
+const playerStatus = document.querySelector("#player-status");
+const progress = document.querySelector("#track-progress");
+const currentTimeLabel = document.querySelector("#current-time");
+const totalTimeLabel = document.querySelector("#total-time");
+const songVideoId = "bteDlpvTdqE";
+let musicPlayer;
+let progressTimer;
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "--:--";
+  const minutes = Math.floor(seconds / 60);
+  const remainder = Math.floor(seconds % 60).toString().padStart(2, "0");
+  return `${minutes}:${remainder}`;
+}
+
+function updateProgress() {
+  if (!musicPlayer || !musicPlayer.getDuration()) return;
+
+  const duration = musicPlayer.getDuration();
+  const current = musicPlayer.getCurrentTime();
+  currentTimeLabel.textContent = formatTime(current);
+  totalTimeLabel.textContent = formatTime(duration);
+  progress.value = String(Math.round((current / duration) * 1000));
+  progress.disabled = false;
+}
+
+function handlePlayerState(event) {
+  const states = window.YT.PlayerState;
+
+  if (event.data === states.PLAYING) {
+    playIcon.textContent = "Ⅱ";
+    musicPlayButton.setAttribute("aria-label", "Jeda Fuyu no Hanashi");
+    playerStatus.textContent = "Now playing from YouTube";
+    if (!progressTimer) progressTimer = window.setInterval(updateProgress, 500);
+  } else if (event.data === states.PAUSED) {
+    playIcon.textContent = "▶";
+    musicPlayButton.setAttribute("aria-label", "Lanjutkan Fuyu no Hanashi");
+    playerStatus.textContent = "Paused";
+    updateProgress();
+  } else if (event.data === states.ENDED) {
+    playIcon.textContent = "▶";
+    musicPlayButton.setAttribute("aria-label", "Putar ulang Fuyu no Hanashi");
+    playerStatus.textContent = "Track ended";
+    progress.value = "0";
+    currentTimeLabel.textContent = "0:00";
+    window.clearInterval(progressTimer);
+    progressTimer = undefined;
+  }
+}
+
+function createMusicPlayer() {
+  musicPlayer = new window.YT.Player("youtube-frame", {
+    width: "100%",
+    height: "200",
+    videoId: songVideoId,
+    host: "https://www.youtube-nocookie.com",
+    playerVars: {
+      autoplay: 1,
+      controls: 1,
+      origin: window.location.origin,
+      playsinline: 1,
+      rel: 0,
+    },
+    events: {
+      onReady(event) {
+        event.target.playVideo();
+        updateProgress();
+      },
+      onStateChange: handlePlayerState,
+      onError(event) {
+        playerStatus.textContent = `YouTube playback unavailable (${event.data}); use the YouTube link below`;
+      },
+    },
+  });
+}
+
+function loadYouTubeApi() {
+  if (window.YT?.Player) {
+    createMusicPlayer();
+    return;
+  }
+
+  playerStatus.textContent = "Loading YouTube player…";
+  window.onYouTubeIframeAPIReady = createMusicPlayer;
+  const apiScript = document.createElement("script");
+  apiScript.src = "https://www.youtube.com/iframe_api";
+  apiScript.onerror = () => {
+    playerStatus.textContent = "YouTube player could not load; use the YouTube link below";
+  };
+  document.head.append(apiScript);
+}
 
 musicPlayButton.addEventListener("click", () => {
-  const shouldOpen = youtubePlayer.hidden;
-  youtubePlayer.hidden = !shouldOpen;
-  musicPlayButton.setAttribute("aria-expanded", String(shouldOpen));
-  musicPlayButton.setAttribute(
-    "aria-label",
-    shouldOpen ? "Tutup pemutar Fuyu no Hanashi" : "Putar Fuyu no Hanashi di YouTube",
-  );
-
-  if (shouldOpen) {
-    musicIframe.src =
-      "https://www.youtube-nocookie.com/embed/bteDlpvTdqE?autoplay=1&playsinline=1&rel=0&origin=https%3A%2F%2Ffeignaine.github.io";
-  } else {
-    musicIframe.src = "";
+  if (!musicPlayer) {
+    youtubePlayer.hidden = false;
+    loadYouTubeApi();
+    return;
   }
+
+  const state = musicPlayer.getPlayerState();
+  if (state === window.YT.PlayerState.PLAYING) {
+    musicPlayer.pauseVideo();
+  } else {
+    musicPlayer.playVideo();
+  }
+});
+
+progress.addEventListener("input", () => {
+  if (!musicPlayer) return;
+
+  const duration = musicPlayer.getDuration();
+  musicPlayer.seekTo((Number(progress.value) / 1000) * duration, true);
 });
