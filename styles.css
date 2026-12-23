@@ -69,6 +69,7 @@ body {
 }
 
 .avatar {
+  display: block;
   width: 120px;
   height: 120px;
   flex: 0 0 auto;
