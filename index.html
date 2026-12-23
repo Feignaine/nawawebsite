@@ -41,20 +41,49 @@
             <span>ayam geprek bandit</span>
           </p>
 
+          <section class="discord-widget" aria-label="Discord presence">
+            <img
+              id="discord-avatar"
+              class="discord-avatar"
+              src="https://cdn.discordapp.com/embed/avatars/0.png"
+              alt=""
+            />
+            <div class="discord-details">
+              <div class="discord-heading">
+                <strong id="discord-username">nawaeru.</strong>
+                <span id="discord-status-dot" class="status-dot offline"></span>
+              </div>
+              <p id="discord-activity" class="discord-activity">Checking Discord status…</p>
+              <a
+                id="lanyard-join"
+                class="lanyard-join"
+                href="https://discord.gg/lanyard"
+                target="_blank"
+                rel="noopener noreferrer"
+                hidden
+              >
+                Join Lanyard to show live activity
+              </a>
+            </div>
+            <img id="activity-art" class="activity-art" alt="" hidden />
+          </section>
+
           <nav class="socials" aria-label="Sosial media">
-            <button id="discord-copy" class="social-link" type="button">
-              Discord <span>nawaeru.</span>
-            </button>
             <a
-              class="social-link"
+              class="instagram-icon"
               href="https://instagram.com/nawaeru"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram @nawaeru"
+              title="Instagram @nawaeru"
             >
-              Instagram <span>@nawaeru</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle class="instagram-dot" cx="17.5" cy="6.8" r="1" />
+              </svg>
             </a>
           </nav>
-          <p id="copy-status" class="copy-status" aria-live="polite"></p>
         </section>
 
         <section class="song-card" aria-label="Kobasolo Lemon">

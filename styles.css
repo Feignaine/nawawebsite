@@ -112,48 +112,121 @@ h1 {
   fill: currentColor;
 }
 
-.socials {
+.discord-widget {
   display: flex;
   width: 100%;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 24px;
+  min-height: 86px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 22px;
+  padding: 11px 13px;
+  background: rgba(255, 255, 255, .17);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .13);
+  text-align: left;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.social-link {
-  display: flex;
+.discord-avatar,
+.activity-art {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+  background: rgba(255, 255, 255, .2);
+}
+
+.discord-details {
   min-width: 0;
-  min-height: 42px;
+  flex: 1;
+}
+
+.discord-heading {
+  display: flex;
   align-items: center;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.discord-activity {
+  overflow: hidden;
+  margin: 5px 0 0;
+  color: rgba(255, 255, 255, .88);
+  font-size: 12px;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 50%;
+  background: #858b92;
+}
+
+.status-dot.online { background: #43b581; }
+.status-dot.idle { background: #faa61a; }
+.status-dot.dnd { background: #f04747; }
+
+.lanyard-join {
+  display: inline-block;
+  margin-top: 5px;
+  color: #fff;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.lanyard-join[hidden],
+.activity-art[hidden] {
+  display: none;
+}
+
+.activity-art {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+}
+
+.socials {
+  display: flex;
   justify-content: center;
-  gap: 7px;
+  margin-top: 19px;
+}
+
+.instagram-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
   border: 1px solid rgba(255, 255, 255, .32);
-  border-radius: 999px;
-  padding: 0 14px;
+  border-radius: 50%;
   color: #fff;
   background: rgba(255, 255, 255, .14);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: none;
-  text-shadow: 0 1px 8px rgba(20, 33, 40, .18);
-  cursor: pointer;
   transition: background .2s ease, transform .2s ease;
 }
 
-.social-link:hover {
-  background: rgba(255, 255, 255, .26);
-  transform: translateY(-1px);
+.instagram-icon:hover {
+  background: rgba(255, 255, 255, .28);
+  transform: translateY(-2px);
 }
 
-.social-link span {
-  font-weight: 700;
+.instagram-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
 }
 
-.copy-status {
-  min-height: 16px;
-  margin: 7px 0 -7px;
-  font-size: 12px;
-  opacity: .9;
+.instagram-icon .instagram-dot {
+  fill: currentColor;
+  stroke: none;
 }
 
 .song-card {
@@ -209,15 +282,24 @@ h1 {
     font-size: 16px;
   }
 
-  .socials {
-    gap: 8px;
-    margin-top: 19px;
+  .discord-widget {
+    gap: 10px;
+    margin-top: 18px;
+    padding: 10px;
   }
 
-  .social-link {
-    gap: 5px;
-    padding: 0 10px;
-    font-size: 12px;
+  .discord-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .activity-art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .socials {
+    margin-top: 15px;
   }
 
   .song-card iframe {

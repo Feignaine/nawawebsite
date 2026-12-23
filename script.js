@@ -18,14 +18,78 @@ wallpaper.addEventListener("pointerleave", () => {
   video.style.transform = "translate(-50%, -50%) scale(1.12)";
 });
 
-const discordButton = document.querySelector("#discord-copy");
-const copyStatus = document.querySelector("#copy-status");
+const discordAvatar = document.querySelector("#discord-avatar");
+const discordUsername = document.querySelector("#discord-username");
+const discordActivity = document.querySelector("#discord-activity");
+const discordStatusDot = document.querySelector("#discord-status-dot");
+const activityArt = document.querySelector("#activity-art");
+const lanyardJoin = document.querySelector("#lanyard-join");
+const discordId = "1017343583373770812";
 
-discordButton.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText("nawaeru.");
-    copyStatus.textContent = "Discord username copied";
-  } catch {
-    copyStatus.textContent = "Discord username: nawaeru.";
+function setDiscordStatus(status) {
+  discordStatusDot.className = `status-dot ${status}`;
+}
+
+function renderDiscordPresence(data) {
+  const user = data.discord_user;
+  discordUsername.textContent = user.global_name || user.username || "Discord user";
+  setDiscordStatus(data.discord_status || "offline");
+  lanyardJoin.hidden = true;
+
+  if (user.avatar) {
+    const format = user.avatar.startsWith("a_") ? "gif" : "png";
+    discordAvatar.src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${format}?size=128`;
+  } else {
+    const defaultAvatar = Number(user.discriminator || 0) % 5;
+    discordAvatar.src = `https://cdn.discordapp.com/embed/avatars/${defaultAvatar}.png`;
   }
-});
+
+  const spotify = data.listening_to_spotify ? data.spotify : null;
+  const activity = data.activities?.find((item) => item.type === 0 || item.type === 2);
+
+  if (spotify) {
+    discordActivity.textContent = `Listening to ${spotify.song} · ${spotify.artist}`;
+    activityArt.src = spotify.album_art_url;
+    activityArt.alt = `${spotify.album} album art`;
+    activityArt.hidden = false;
+  } else if (activity) {
+    const verb = activity.type === 2 ? "Listening to" : "Playing";
+    const description = [activity.name, activity.details, activity.state]
+      .filter(Boolean)
+      .join(" · ");
+    discordActivity.textContent = `${verb} ${description}`;
+    activityArt.hidden = true;
+  } else {
+    discordActivity.textContent =
+      data.discord_status === "offline" ? "Currently offline" : "No activity right now";
+    activityArt.hidden = true;
+  }
+}
+
+async function updateDiscordPresence() {
+  try {
+    const response = await fetch(`https://api.lanyard.rest/v1/users/${discordId}`);
+    const result = await response.json();
+
+    if (result.success) {
+      renderDiscordPresence(result.data);
+      return;
+    }
+
+    if (result.error?.code === "user_not_monitored") {
+      discordActivity.textContent = "Join Lanyard to enable live Discord activity";
+      lanyardJoin.hidden = false;
+      setDiscordStatus("offline");
+      return;
+    }
+
+    discordActivity.textContent = "Discord status unavailable";
+    setDiscordStatus("offline");
+  } catch {
+    discordActivity.textContent = "Could not load Discord status";
+    setDiscordStatus("offline");
+  }
+}
+
+updateDiscordPresence();
+window.setInterval(updateDiscordPresence, 30_000);
